@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Token PTO Gateway</title>
+  <link rel="icon" href="assets/deckchair-logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <img src="assets/deckchair-logo.svg" alt="" class="logo" width="32" height="32" />
+    <span class="brand">Token PTO Gateway</span>
+    <span class="badge">Zero-shot redemption</span>
+  </header>
+
+  <main>
+    <section id="step-form" class="step active">
+      <h1>API Gateway for Out of Office Tokens</h1>
+      <p class="tagline">Vector-native. RAG-secured payout. Cloud-agnostic idleness.</p>
+
+      <form id="gateway-form">
+        <div class="provider-row">
+          <img src="assets/ai-logos/chatgpt.svg" alt="" class="provider-logo" width="24" height="24" />
+          <label for="provider-chatgpt-key">ChatGPT API key</label>
+          <input type="password" id="provider-chatgpt-key" placeholder="sk-..." autocomplete="off" />
+          <button type="button" class="toggle-visibility" data-target="provider-chatgpt-key" aria-label="Show key">👁</button>
+        </div>
+
+        <div class="provider-row">
+          <img src="assets/ai-logos/claude.svg" alt="" class="provider-logo" width="24" height="24" />
+          <label for="provider-claude-key">Claude API key</label>
+          <input type="password" id="provider-claude-key" placeholder="sk-ant-..." autocomplete="off" />
+          <button type="button" class="toggle-visibility" data-target="provider-claude-key" aria-label="Show key">👁</button>
+        </div>
+
+        <div class="provider-row">
+          <img src="assets/ai-logos/gemini.svg" alt="" class="provider-logo" width="24" height="24" />
+          <label for="provider-gemini-key">Gemini API key</label>
+          <input type="password" id="provider-gemini-key" placeholder="AIza..." autocomplete="off" />
+          <button type="button" class="toggle-visibility" data-target="provider-gemini-key" aria-label="Show key">👁</button>
+        </div>
+
+        <div class="date-row">
+          <label for="start-date">Vacation start</label>
+          <input type="date" id="start-date" />
+          <label for="end-date">Vacation end</label>
+          <input type="date" id="end-date" />
+        </div>
+
+        <p class="ooo-counter">Out-of-office days detected: <span id="ooo-day-count">0</span></p>
+
+        <button type="submit" id="submit-btn" disabled>I'M OUT OF THE OFFICE</button>
+      </form>
+    </section>
+
+    <section id="step-animation" class="step">
+      <div id="animation-stage" aria-live="polite"></div>
+    </section>
+
+    <section id="step-result" class="step">
+      <div id="boarding-pass" class="glass-card"></div>
+
+      <div id="btc-card" class="glass-card locked">
+        <h2>Redeem community pool as Bitcoin</h2>
+        <p class="btc-hint">Unlocks once your tokens have finished redeeming.</p>
+        <form id="btc-form">
+          <label for="btc-private-key">Wallet private key</label>
+          <input type="password" id="btc-private-key" autocomplete="off" disabled />
+          <label for="btc-passphrase">Recovery passphrase</label>
+          <input type="password" id="btc-passphrase" autocomplete="off" disabled />
+          <button type="submit" id="btc-submit" disabled>Recover my funds</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button type="button" id="legal-link">Legal notice</button>
+  </footer>
+
+  <div id="legal-section" hidden>
+    <div class="legal-panel">
+      <h2>Legal notice</h2>
+      <p>This page is a joke. Nothing here is real.</p>
+      <ul>
+        <li>No API key you enter is ever sent anywhere or stored anywhere. There is no server behind this page.</li>
+        <li>No AI provider token is actually exchanged, redeemed, or converted.</li>
+        <li>This is not a financial service and nothing here is financial advice.</li>
+        <li>Never enter a real Bitcoin private key or recovery passphrase on this site, or on any site. Doing so on a real wallet elsewhere would let anyone who sees it steal your funds.</li>
+        <li>You are solely responsible for how you use this page.</li>
+      </ul>
+      <button type="button" id="legal-close">Close</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
