@@ -209,3 +209,11 @@ footer {
   from { transform: translateY(-30px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+.boarding-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--glass-border);
+  padding: 0.4rem 0;
+  margin: 0;
+}

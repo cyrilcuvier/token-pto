@@ -46,6 +46,28 @@ function showStep(stepId) {
   document.getElementById(stepId).classList.add('active');
 }
 
+
+function showResultStep(providers, oooDays) {
+  const tokenYield = computeTokenYield(providers.length, oooDays);
+  const boardingPass = document.getElementById('boarding-pass');
+  boardingPass.innerHTML = `
+    <h2>Redemption complete</h2>
+    <p class="boarding-row"><span>Providers redeemed</span><strong>${providers.map((p) => p.name).join(', ')}</strong></p>
+    <p class="boarding-row"><span>Out-of-office days</span><strong>${oooDays}</strong></p>
+    <p class="boarding-row"><span>Vacation tokens issued</span><strong>${tokenYield.toLocaleString('en-US')} VTK</strong></p>
+  `;
+
+  showStep('step-result');
+  unlockBtcCard();
+}
+
+function unlockBtcCard() {
+  const btcCard = document.getElementById('btc-card');
+  btcCard.classList.remove('locked');
+  document.getElementById('btc-private-key').disabled = false;
+  document.getElementById('btc-passphrase').disabled = false;
+  document.getElementById('btc-submit').disabled = false;
+}
 const PROVIDER_SCENES = {
   ChatGPT: 'builds a sandcastle',
   Claude: 'packs a suitcase',
