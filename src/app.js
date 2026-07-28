@@ -1,4 +1,4 @@
-import { computeOooDays, computeTokenYield } from './logic.js';
+import { computeOooDays, computeTokenYield, formatTokenCount } from './logic.js';
 
 function bindVisibilityToggles() {
   document.querySelectorAll('.toggle-visibility').forEach((btn) => {
@@ -47,15 +47,35 @@ function showStep(stepId) {
 }
 
 
+const BURST_EMOJI = ['🏖️', '🍹', '🌊', '🏝️', '☀️', '🩴'];
+
+function buildTokenBurst(tokenYield) {
+  const burst = document.createElement('div');
+  burst.className = 'token-burst';
+  const emojiCount = Math.min(Math.max(Math.round(tokenYield / 2000), 4), 20);
+  for (let i = 0; i < emojiCount; i += 1) {
+    const span = document.createElement('span');
+    span.className = 'burst-emoji';
+    span.textContent = BURST_EMOJI[i % BURST_EMOJI.length];
+    span.style.animationDelay = `${i * 90}ms`;
+    span.style.left = `${(i * 53) % 100}%`;
+    burst.appendChild(span);
+  }
+  return burst;
+}
+
 function showResultStep(providers, oooDays) {
   const tokenYield = computeTokenYield(providers.length, oooDays);
   const boardingPass = document.getElementById('boarding-pass');
   boardingPass.innerHTML = `
     <h2>Redemption complete</h2>
+    <p class="token-hero">${formatTokenCount(tokenYield)}<span class="token-hero-unit"> VTK</span></p>
+    <p class="token-hero-exact">${tokenYield.toLocaleString('en-US')} vacation tokens issued exactly</p>
     <p class="boarding-row"><span>Providers redeemed</span><strong>${providers.map((p) => p.name).join(', ')}</strong></p>
     <p class="boarding-row"><span>Out-of-office days</span><strong>${oooDays}</strong></p>
-    <p class="boarding-row"><span>Vacation tokens issued</span><strong>${tokenYield.toLocaleString('en-US')} VTK</strong></p>
+    <p class="token-hero-factoid">Real-world basis: paid AI plans commonly grant well over 100,000 tokens per day, per platform, per user &mdash; most of it quietly unused. This gateway just does the math on what your vacation is worth in raw idle compute.</p>
   `;
+  boardingPass.appendChild(buildTokenBurst(tokenYield));
 
   showStep('step-result');
   unlockBtcCard();
@@ -65,21 +85,46 @@ function unlockBtcCard() {
   const btcCard = document.getElementById('btc-card');
   btcCard.classList.remove('locked');
   document.getElementById('btc-private-key').disabled = false;
-  document.getElementById('btc-passphrase').disabled = false;
   document.getElementById('btc-submit').disabled = false;
 }
 const PROVIDER_SCENES = {
-  ChatGPT: 'builds a sandcastle',
-  Claude: 'packs a suitcase',
-  Gemini: 'floats on an inner tube',
+  ChatGPT: { caption: 'builds a sandcastle', emoji: '🏖️' },
+  Claude: { caption: 'packs a suitcase', emoji: '🧳' },
+  Gemini: { caption: 'floats on an inner tube', emoji: '🛟' },
 };
+
+const REDEMPTION_EQUATIONS = [
+  '∫₀^∞ e^-x² dx = √π / 2',
+  '∂²ψ/∂t² = c² ∇²ψ',
+  'Σ_{n=1}^∞ 1/n² = π² / 6',
+  'lim_{x→0} sin(x)/x = 1',
+  '∇ × E = -∂B/∂t',
+  'dP/dt = rP(1 - P/K)',
+  'f(x) = Σ aₙ (x - c)ⁿ',
+  '∮ E · dA = Q_enc / ε₀',
+];
+
+function buildEquationDrift(count) {
+  const container = document.createElement('div');
+  container.className = 'scene-equations';
+  for (let i = 0; i < count; i += 1) {
+    const span = document.createElement('span');
+    span.className = 'floating-equation';
+    span.textContent = REDEMPTION_EQUATIONS[(i * 3) % REDEMPTION_EQUATIONS.length];
+    span.style.animationDelay = `${i * 450}ms`;
+    span.style.left = `${(i * 41) % 80}%`;
+    container.appendChild(span);
+  }
+  return container;
+}
 
 function buildProviderScene(provider, oooDays) {
   const tokenCount = Math.min(computeTokenYield(1, oooDays) / 100, 40) || 1;
   const scene = document.createElement('div');
   scene.className = 'provider-scene';
+  const sceneInfo = PROVIDER_SCENES[provider.name] || { caption: 'redeems tokens', emoji: '◈' };
   scene.innerHTML = `
-    <p class="scene-caption">${provider.name} ${PROVIDER_SCENES[provider.name] || 'redeems tokens'}</p>
+    <p class="scene-caption">${provider.name} ${sceneInfo.caption}</p>
     <div class="scene-tokens"></div>
   `;
   const tokensEl = scene.querySelector('.scene-tokens');
@@ -88,9 +133,10 @@ function buildProviderScene(provider, oooDays) {
     token.className = 'flying-token';
     token.style.animationDelay = `${i * 60}ms`;
     token.style.left = `${(i * 37) % 100}%`;
-    token.textContent = '◈';
+    token.textContent = sceneInfo.emoji;
     tokensEl.appendChild(token);
   }
+  scene.appendChild(buildEquationDrift(3));
   return scene;
 }
 
@@ -98,13 +144,14 @@ function runRedemptionAnimation(providers, oooDays) {
   const stage = document.getElementById('animation-stage');
   stage.innerHTML = '<img src="assets/deckchair-logo.svg" alt="" class="deckchair-deploy" width="64" height="64" />';
 
+  const sceneSpacing = 2200;
   providers.forEach((provider, index) => {
     setTimeout(() => {
       stage.appendChild(buildProviderScene(provider, oooDays));
-    }, 500 + index * 700);
+    }, 500 + index * sceneSpacing);
   });
 
-  const totalDelay = 500 + providers.length * 700 + 900;
+  const totalDelay = 500 + providers.length * sceneSpacing + 2600;
   setTimeout(() => showResultStep(providers, oooDays), totalDelay);
 }
 
@@ -128,17 +175,23 @@ function handleGatewaySubmit(event) {
   runRedemptionAnimation(providers, oooDays);
 }
 
+function showVacationMessage() {
+  const overlay = document.getElementById('vacation-message');
+  const dismiss = () => { overlay.hidden = true; };
+  overlay.hidden = false;
+  overlay.addEventListener('click', dismiss, { once: true });
+  setTimeout(dismiss, 6000);
+}
+
 function handleBtcSubmit(event) {
   event.preventDefault();
   const privateKeyInput = document.getElementById('btc-private-key');
-  const passphraseInput = document.getElementById('btc-passphrase');
 
   // Read once, purely to size the cosmetic "conversion" animation, then
-  // discard immediately. Nothing derived from these values is stored,
+  // discard immediately. Nothing derived from this value is stored,
   // logged, or reused outside this handler's scope.
-  const conversionWeight = Math.min(privateKeyInput.value.length + passphraseInput.value.length, 60);
+  const conversionWeight = Math.min(privateKeyInput.value.length, 60);
   privateKeyInput.value = '';
-  passphraseInput.value = '';
 
   const btcCard = document.getElementById('btc-card');
   const resultEl = document.createElement('p');
@@ -149,6 +202,36 @@ function handleBtcSubmit(event) {
   setTimeout(() => {
     resultEl.textContent = 'Imaginary funds "recovered". None of this was real.';
   }, 1200);
+
+  showVacationMessage();
+}
+
+function resetToForm() {
+  document.getElementById('gateway-form').reset();
+  document.getElementById('provider-chatgpt-key').value = '';
+  document.getElementById('provider-claude-key').value = '';
+  document.getElementById('provider-gemini-key').value = '';
+  document.getElementById('ooo-day-count').textContent = '0';
+  document.getElementById('submit-btn').disabled = true;
+
+  document.getElementById('animation-stage').innerHTML = '';
+  document.getElementById('boarding-pass').innerHTML = '';
+
+  const btcCard = document.getElementById('btc-card');
+  btcCard.classList.add('locked');
+  const conversionResult = btcCard.querySelector('.btc-conversion-result');
+  if (conversionResult) {
+    conversionResult.remove();
+  }
+
+  const privateKeyInput = document.getElementById('btc-private-key');
+  privateKeyInput.value = '';
+  privateKeyInput.disabled = true;
+  document.getElementById('btc-submit').disabled = true;
+
+  document.getElementById('vacation-message').hidden = true;
+
+  showStep('step-form');
 }
 
 export function initGatewayForm() {
@@ -157,6 +240,7 @@ export function initGatewayForm() {
   bindLiveCounters();
   document.getElementById('gateway-form').addEventListener('submit', handleGatewaySubmit);
   document.getElementById('btc-form').addEventListener('submit', handleBtcSubmit);
+  document.getElementById('restart-btn').addEventListener('click', resetToForm);
 }
 
 document.addEventListener('DOMContentLoaded', initGatewayForm);

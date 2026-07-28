@@ -8,6 +8,41 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="decor" aria-hidden="true">
+    <svg class="parasol" viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg">
+      <path class="parasol-dome" d="M6,64 C6,30 34,6 70,6 C106,6 134,30 134,64 Z" />
+      <path class="parasol-trim" d="M6,64 A8,8 0 0 0 22,64 A8,8 0 0 0 38,64 A8,8 0 0 0 54,64 A8,8 0 0 0 70,64 A8,8 0 0 0 86,64 A8,8 0 0 0 102,64 A8,8 0 0 0 118,64 A8,8 0 0 0 134,64 Z" />
+      <path class="parasol-seam" d="M70,6 L6,64" />
+      <path class="parasol-seam" d="M70,6 L38,64" />
+      <path class="parasol-seam" d="M70,6 L70,64" />
+      <path class="parasol-seam" d="M70,6 L102,64" />
+      <path class="parasol-seam" d="M70,6 L134,64" />
+      <circle class="parasol-finial" cx="70" cy="7" r="4" />
+      <line class="parasol-pole" x1="70" y1="64" x2="70" y2="100" />
+      <line class="parasol-pole" x1="55" y1="82" x2="85" y2="82" />
+    </svg>
+    <svg class="palm palm--left" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+      <path class="palm-trunk" d="M62,158 C56,120 68,95 60,62 L68,62 C74,95 66,120 70,158 Z" />
+      <g class="palm-fronds">
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(-15 64 62)" />
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(-45 64 62)" />
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(15 64 62)" />
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(45 64 62) scale(-1 1) translate(-128 0)" />
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(75 64 62) scale(-1 1) translate(-128 0)" />
+      </g>
+    </svg>
+    <svg class="palm palm--right" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+      <path class="palm-trunk" d="M62,158 C56,120 68,95 60,62 L68,62 C74,95 66,120 70,158 Z" />
+      <g class="palm-fronds">
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(-15 64 62)" />
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(-45 64 62)" />
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(15 64 62)" />
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(45 64 62) scale(-1 1) translate(-128 0)" />
+        <path d="M64,62 Q40,44 18,50 Q46,58 64,62 Z" transform="rotate(75 64 62) scale(-1 1) translate(-128 0)" />
+      </g>
+    </svg>
+  </div>
+
   <header class="topbar">
     <img src="assets/deckchair-logo.svg" alt="" class="logo" width="32" height="32" />
     <span class="brand">Token PTO Gateway</span>
@@ -18,6 +53,7 @@
     <section id="step-form" class="step active">
       <h1>API Gateway for Out of Office Tokens</h1>
       <p class="tagline">Vector-native. RAG-secured payout. Cloud-agnostic idleness.</p>
+      <p class="instructions">Drop in your AI API keys below, pick your vacation dates, then hit the button to redeem your idle tokens for a well-earned break.</p>
 
       <form id="gateway-form">
         <div class="provider-row">
@@ -39,6 +75,13 @@
           <label for="provider-gemini-key">Gemini API key</label>
           <input type="password" id="provider-gemini-key" placeholder="AIza..." autocomplete="off" />
           <button type="button" class="toggle-visibility" data-target="provider-gemini-key" aria-label="Show key">👁</button>
+        </div>
+
+        <div class="provider-row provider-row--disabled">
+          <span class="provider-logo provider-logo--placeholder" aria-hidden="true">🐈</span>
+          <label for="provider-mistral-key">Mistral API key</label>
+          <input type="text" id="provider-mistral-key" value="We are looking for the cat..." disabled />
+          <span class="toggle-visibility" aria-hidden="true">👁</span>
         </div>
 
         <div class="date-row">
@@ -67,11 +110,11 @@
         <form id="btc-form">
           <label for="btc-private-key">Wallet private key</label>
           <input type="password" id="btc-private-key" autocomplete="off" disabled />
-          <label for="btc-passphrase">Recovery passphrase</label>
-          <input type="password" id="btc-passphrase" autocomplete="off" disabled />
           <button type="submit" id="btc-submit" disabled>Recover my funds</button>
         </form>
       </div>
+
+      <button type="button" id="restart-btn">← Back to home</button>
     </section>
   </main>
 
@@ -92,6 +135,14 @@
       </ul>
       <button type="button" id="legal-close">Close</button>
     </div>
+  </div>
+
+  <div id="vacation-message" class="vacation-overlay" hidden>
+    <p class="vacation-text">
+      YOU ARE VERY TIRED<br />
+      YOU MUST GO ON VACATION<br />
+      <span class="vacation-subtext">and when you'll come back, let's have a discussion around cybersecurity</span>
+    </p>
   </div>
 
   <script type="module" src="app.js"></script>
