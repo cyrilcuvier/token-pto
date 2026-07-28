@@ -1,0 +1,77 @@
+import { computeOooDays, computeTokenYield } from './logic.js';
+
+function bindVisibilityToggles() {
+  document.querySelectorAll('.toggle-visibility').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      target.type = target.type === 'password' ? 'text' : 'password';
+    });
+  });
+}
+
+function bindLegalPanel() {
+  const legalLink = document.getElementById('legal-link');
+  const legalSection = document.getElementById('legal-section');
+  const legalClose = document.getElementById('legal-close');
+  legalLink.addEventListener('click', () => { legalSection.hidden = false; });
+  legalClose.addEventListener('click', () => { legalSection.hidden = true; });
+}
+
+function getFormState() {
+  const startDate = document.getElementById('start-date').value;
+  const endDate = document.getElementById('end-date').value;
+  const chatgptKey = document.getElementById('provider-chatgpt-key').value;
+  const claudeKey = document.getElementById('provider-claude-key').value;
+  const geminiKey = document.getElementById('provider-gemini-key').value;
+  return { startDate, endDate, chatgptKey, claudeKey, geminiKey };
+}
+
+function updateLiveCounters() {
+  const { startDate, endDate, chatgptKey, claudeKey, geminiKey } = getFormState();
+  const oooDays = computeOooDays(startDate, endDate);
+  document.getElementById('ooo-day-count').textContent = String(oooDays);
+
+  const providerCount = [chatgptKey, claudeKey, geminiKey].filter((v) => v.length > 0).length;
+  const hasDates = oooDays > 0;
+  document.getElementById('submit-btn').disabled = !(providerCount > 0 && hasDates);
+}
+
+function bindLiveCounters() {
+  ['start-date', 'end-date', 'provider-chatgpt-key', 'provider-claude-key', 'provider-gemini-key']
+    .forEach((id) => document.getElementById(id).addEventListener('input', updateLiveCounters));
+}
+
+function showStep(stepId) {
+  document.querySelectorAll('.step').forEach((el) => el.classList.remove('active'));
+  document.getElementById(stepId).classList.add('active');
+}
+
+function handleGatewaySubmit(event) {
+  event.preventDefault();
+  const { startDate, endDate, chatgptKey, claudeKey, geminiKey } = getFormState();
+  const oooDays = computeOooDays(startDate, endDate);
+  const providers = [
+    { name: 'ChatGPT', keyLength: chatgptKey.length },
+    { name: 'Claude', keyLength: claudeKey.length },
+    { name: 'Gemini', keyLength: geminiKey.length },
+  ].filter((p) => p.keyLength > 0);
+
+  // Clear sensitive inputs immediately; nothing beyond this point keeps a
+  // reference to the raw key strings themselves, only derived numbers.
+  document.getElementById('provider-chatgpt-key').value = '';
+  document.getElementById('provider-claude-key').value = '';
+  document.getElementById('provider-gemini-key').value = '';
+
+  showStep('step-animation');
+  // Task 6 attaches the redemption animation here, called with (providers, oooDays).
+  window.__runRedemptionAnimation(providers, oooDays);
+}
+
+export function initGatewayForm() {
+  bindVisibilityToggles();
+  bindLegalPanel();
+  bindLiveCounters();
+  document.getElementById('gateway-form').addEventListener('submit', handleGatewaySubmit);
+}
+
+document.addEventListener('DOMContentLoaded', initGatewayForm);
