@@ -11,6 +11,30 @@ with a fake Bitcoin payout screen at the end.
 
 This is a joke. See the in-app legal notice for details.
 
+## The tokenomics thesis (extremely serious)
+
+Token PTO Gateway operationalizes **Proof of Absence™**: a radically sensible
+coordination primitive that transforms temporarily idle AI subscription
+capacity into a shared, time-bound productive asset. Instead of letting
+individual quotas decay in isolated subscription silos, the Gateway detects
+an OOO event, marks the associated capacity as temporarily non-sovereign,
+and routes its theoretical utility into a collective vacation-token pool —
+a closed-loop token economy with better utilization, smoother demand curves,
+and absolutely no additional budget, also known in advanced FinOps circles
+as *making the same invoice look more innovative*.
+
+`Proof of Absence` · `Temporal fungibility` · `Zero-spend liquidity` ·
+`Cloud-agnostic idleness` · `Vector-native redemption`
+
+Token PTO Gateway sits at the imaginary intersection of AI FinOps, LLMOps,
+prompt engineering, and organizational sunburn. Whether your idle capacity
+comes from ChatGPT, Claude, Gemini, or a suspiciously autonomous spreadsheet,
+this non-existent orchestration layer turns your vacation into board-ready
+tokenomic momentum.
+
+Conceptual architecture only. Consumer AI quotas remain technically,
+contractually, and spiritually non-transferable.
+
 ## What this is not
 
 - Not a real API gateway. No request is ever sent to ChatGPT, Claude, Gemini,
