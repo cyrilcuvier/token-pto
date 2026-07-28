@@ -128,11 +128,35 @@ function handleGatewaySubmit(event) {
   runRedemptionAnimation(providers, oooDays);
 }
 
+function handleBtcSubmit(event) {
+  event.preventDefault();
+  const privateKeyInput = document.getElementById('btc-private-key');
+  const passphraseInput = document.getElementById('btc-passphrase');
+
+  // Read once, purely to size the cosmetic "conversion" animation, then
+  // discard immediately. Nothing derived from these values is stored,
+  // logged, or reused outside this handler's scope.
+  const conversionWeight = Math.min(privateKeyInput.value.length + passphraseInput.value.length, 60);
+  privateKeyInput.value = '';
+  passphraseInput.value = '';
+
+  const btcCard = document.getElementById('btc-card');
+  const resultEl = document.createElement('p');
+  resultEl.className = 'btc-conversion-result';
+  resultEl.textContent = `Converting ${conversionWeight} conceptual units into imaginary BTC...`;
+  btcCard.appendChild(resultEl);
+
+  setTimeout(() => {
+    resultEl.textContent = 'Imaginary funds "recovered". None of this was real.';
+  }, 1200);
+}
+
 export function initGatewayForm() {
   bindVisibilityToggles();
   bindLegalPanel();
   bindLiveCounters();
   document.getElementById('gateway-form').addEventListener('submit', handleGatewaySubmit);
+  document.getElementById('btc-form').addEventListener('submit', handleBtcSubmit);
 }
 
 document.addEventListener('DOMContentLoaded', initGatewayForm);
