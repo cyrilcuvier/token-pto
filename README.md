@@ -29,6 +29,21 @@ docker run --rm -p 8080:8080 token-pto-gateway
 
 Then open `http://localhost:8080/`.
 
+For a hardened run (read-only root filesystem, no capabilities, no
+privilege escalation), nginx's writable scratch directories
+(`/var/lib/nginx/tmp` and `/tmp` for the pid file) need to be mounted as
+tmpfs since the rest of the filesystem is never written to at runtime:
+
+```bash
+docker run --rm -p 8080:8080 \
+  --read-only \
+  --cap-drop=ALL \
+  --security-opt=no-new-privileges \
+  --tmpfs /tmp \
+  --tmpfs /var/lib/nginx/tmp \
+  token-pto-gateway
+```
+
 ## Development
 
 Pure logic (the fake tokenomics math) lives in `src/logic.js` and is unit
