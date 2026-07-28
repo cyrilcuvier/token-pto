@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/assets/deckchair-logo.svg" alt="Token PTO Gateway logo" width="96" height="96" />
+</p>
+
 # Token PTO Gateway
 
 A satirical "API Gateway for Out of Office Tokens." Enter fake AI provider
