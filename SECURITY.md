@@ -5,7 +5,7 @@ no database, no authentication, and no server-side state.
 
 ## Data handling
 
-- No API key, Bitcoin private key, or passphrase entered on this page is ever
+- No API key or Bitcoin private key entered on this page is ever
   stored (no `localStorage`, `sessionStorage`, or cookies), logged (no
   `console.log`), or transmitted over the network.
 - The page's Content-Security-Policy sets `connect-src 'none'`, so the browser

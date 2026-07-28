@@ -17,7 +17,11 @@ test('computeOooDays returns 0 for invalid or missing dates', () => {
 });
 
 test('computeTokenYield scales with provider count and days', () => {
-  assert.equal(computeTokenYield(2, 7), 2 * 7 * TOKENS_PER_PROVIDER_PER_DAY);
+  assert.equal(computeTokenYield(2, 7), 1_680_000);
+});
+
+test('TOKENS_PER_PROVIDER_PER_DAY is the documented real-world reference value', () => {
+  assert.equal(TOKENS_PER_PROVIDER_PER_DAY, 120_000);
 });
 
 test('computeTokenYield returns 0 when providerCount or oooDays is 0 or negative', () => {

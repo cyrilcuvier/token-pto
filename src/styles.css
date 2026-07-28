@@ -183,6 +183,7 @@ h1 {
 
 .provider-row--disabled {
   opacity: 0.55;
+  pointer-events: none;
 }
 
 .provider-row--disabled input:disabled {
@@ -484,7 +485,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .palm, .parasol { animation: none; }
+  .palm, .parasol, .burst-emoji, .floating-equation, .flying-token, .deckchair-deploy, .vacation-overlay { animation: none; }
 }
 
 @media (max-width: 640px) {

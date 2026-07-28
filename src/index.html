@@ -6,6 +6,7 @@
   <title>Token PTO Gateway</title>
   <link rel="icon" href="assets/deckchair-logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'">
 </head>
 <body>
   <div class="decor" aria-hidden="true">
@@ -109,7 +110,7 @@
         <p class="btc-hint">Unlocks once your tokens have finished redeeming.</p>
         <form id="btc-form">
           <label for="btc-private-key">Wallet private key</label>
-          <input type="password" id="btc-private-key" autocomplete="off" disabled />
+          <input type="password" id="btc-private-key" autocomplete="off" disabled required />
           <button type="submit" id="btc-submit" disabled>Recover my funds</button>
         </form>
       </div>

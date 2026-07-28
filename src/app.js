@@ -4,7 +4,9 @@ function bindVisibilityToggles() {
   document.querySelectorAll('.toggle-visibility').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
       target.type = target.type === 'password' ? 'text' : 'password';
+      btn.setAttribute('aria-label', target.type === 'password' ? 'Show key' : 'Hide key');
     });
   });
 }
@@ -52,7 +54,7 @@ const BURST_EMOJI = ['🏖️', '🍹', '🌊', '🏝️', '☀️', '🩴'];
 function buildTokenBurst(tokenYield) {
   const burst = document.createElement('div');
   burst.className = 'token-burst';
-  const emojiCount = Math.min(Math.max(Math.round(tokenYield / 2000), 4), 20);
+  const emojiCount = Math.min(Math.max(Math.round(tokenYield / 120000), 4), 20);
   for (let i = 0; i < emojiCount; i += 1) {
     const span = document.createElement('span');
     span.className = 'burst-emoji';
@@ -119,7 +121,7 @@ function buildEquationDrift(count) {
 }
 
 function buildProviderScene(provider, oooDays) {
-  const tokenCount = Math.min(computeTokenYield(1, oooDays) / 100, 40) || 1;
+  const tokenCount = Math.min(computeTokenYield(1, oooDays) / 24000, 40) || 1;
   const scene = document.createElement('div');
   scene.className = 'provider-scene';
   const sceneInfo = PROVIDER_SCENES[provider.name] || { caption: 'redeems tokens', emoji: '◈' };
@@ -175,12 +177,22 @@ function handleGatewaySubmit(event) {
   runRedemptionAnimation(providers, oooDays);
 }
 
+let vacationDismissTimer = null;
+
 function showVacationMessage() {
   const overlay = document.getElementById('vacation-message');
-  const dismiss = () => { overlay.hidden = true; };
+  if (vacationDismissTimer) {
+    clearTimeout(vacationDismissTimer);
+  }
+  const dismiss = () => {
+    overlay.hidden = true;
+    overlay.removeEventListener('click', dismiss);
+    clearTimeout(vacationDismissTimer);
+    vacationDismissTimer = null;
+  };
   overlay.hidden = false;
-  overlay.addEventListener('click', dismiss, { once: true });
-  setTimeout(dismiss, 6000);
+  overlay.addEventListener('click', dismiss);
+  vacationDismissTimer = setTimeout(dismiss, 6000);
 }
 
 function handleBtcSubmit(event) {
@@ -194,6 +206,7 @@ function handleBtcSubmit(event) {
   privateKeyInput.value = '';
 
   const btcCard = document.getElementById('btc-card');
+  btcCard.querySelectorAll('.btc-conversion-result').forEach((el) => el.remove());
   const resultEl = document.createElement('p');
   resultEl.className = 'btc-conversion-result';
   resultEl.textContent = `Converting ${conversionWeight} conceptual units into imaginary BTC...`;
@@ -208,9 +221,14 @@ function handleBtcSubmit(event) {
 
 function resetToForm() {
   document.getElementById('gateway-form').reset();
-  document.getElementById('provider-chatgpt-key').value = '';
-  document.getElementById('provider-claude-key').value = '';
-  document.getElementById('provider-gemini-key').value = '';
+  ['provider-chatgpt-key', 'provider-claude-key', 'provider-gemini-key'].forEach((id) => {
+    const input = document.getElementById(id);
+    input.value = '';
+    input.type = 'password';
+  });
+  document.querySelectorAll('.toggle-visibility[data-target]').forEach((btn) => {
+    btn.setAttribute('aria-label', 'Show key');
+  });
   document.getElementById('ooo-day-count').textContent = '0';
   document.getElementById('submit-btn').disabled = true;
 
@@ -238,6 +256,7 @@ export function initGatewayForm() {
   bindVisibilityToggles();
   bindLegalPanel();
   bindLiveCounters();
+  updateLiveCounters();
   document.getElementById('gateway-form').addEventListener('submit', handleGatewaySubmit);
   document.getElementById('btc-form').addEventListener('submit', handleBtcSubmit);
   document.getElementById('restart-btn').addEventListener('click', resetToForm);

@@ -17,8 +17,15 @@ This is a joke. See the in-app legal notice for details.
 
 ## Running locally
 
-Open `src/index.html` directly in a browser, or serve the `src/` folder with
-any static file server.
+Serve the `src/` folder with any static file server, for example:
+
+```bash
+python3 -m http.server -d src 8080
+```
+
+Then open `http://localhost:8080/`. (Opening `src/index.html` directly via
+`file://` will not work — browsers block ES module imports over the `file://`
+protocol.)
 
 ## Running the container
 
