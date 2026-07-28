@@ -46,6 +46,46 @@ function showStep(stepId) {
   document.getElementById(stepId).classList.add('active');
 }
 
+const PROVIDER_SCENES = {
+  ChatGPT: 'builds a sandcastle',
+  Claude: 'packs a suitcase',
+  Gemini: 'floats on an inner tube',
+};
+
+function buildProviderScene(provider, oooDays) {
+  const tokenCount = Math.min(computeTokenYield(1, oooDays) / 100, 40) || 1;
+  const scene = document.createElement('div');
+  scene.className = 'provider-scene';
+  scene.innerHTML = `
+    <p class="scene-caption">${provider.name} ${PROVIDER_SCENES[provider.name] || 'redeems tokens'}</p>
+    <div class="scene-tokens"></div>
+  `;
+  const tokensEl = scene.querySelector('.scene-tokens');
+  for (let i = 0; i < Math.round(tokenCount); i += 1) {
+    const token = document.createElement('span');
+    token.className = 'flying-token';
+    token.style.animationDelay = `${i * 60}ms`;
+    token.style.left = `${(i * 37) % 100}%`;
+    token.textContent = '◈';
+    tokensEl.appendChild(token);
+  }
+  return scene;
+}
+
+function runRedemptionAnimation(providers, oooDays) {
+  const stage = document.getElementById('animation-stage');
+  stage.innerHTML = '<img src="assets/deckchair-logo.svg" alt="" class="deckchair-deploy" width="64" height="64" />';
+
+  providers.forEach((provider, index) => {
+    setTimeout(() => {
+      stage.appendChild(buildProviderScene(provider, oooDays));
+    }, 500 + index * 700);
+  });
+
+  const totalDelay = 500 + providers.length * 700 + 900;
+  setTimeout(() => showResultStep(providers, oooDays), totalDelay);
+}
+
 function handleGatewaySubmit(event) {
   event.preventDefault();
   const { startDate, endDate, chatgptKey, claudeKey, geminiKey } = getFormState();
@@ -63,8 +103,7 @@ function handleGatewaySubmit(event) {
   document.getElementById('provider-gemini-key').value = '';
 
   showStep('step-animation');
-  // Task 6 attaches the redemption animation here, called with (providers, oooDays).
-  window.__runRedemptionAnimation(providers, oooDays);
+  runRedemptionAnimation(providers, oooDays);
 }
 
 export function initGatewayForm() {
